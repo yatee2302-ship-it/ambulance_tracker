@@ -1,0 +1,27 @@
+[
+    {
+        "name": "SMS Hospital",
+        "lat": 26.9124,
+        "lng": 75.7873
+    },
+    {
+        "name": "Fortis Hospital",
+        "lat": 26.8946,
+        "lng": 75.8053
+    },
+    {
+        "name": "Mahatma Gandhi Hospital",
+        "lat": 26.971,
+        "lng": 75.807
+    },
+    {
+        "name": "Rukmani Birla Hospital",
+        "lat": 26.8406,
+        "lng": 75.8023
+    },
+    {
+        "name": "Santokba Durlabhji Hospital",
+        "lat": 26.8947,
+        "lng": 75.8001
+    }
+]

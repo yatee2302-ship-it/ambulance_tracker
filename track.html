@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Select Location - RapidCare</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    #map { height: 500px; width: 100%; margin-top: 20px; }
+    select { font-size: 16px; padding: 5px; }
+  </style>
+</head>
+<body>
+  <h2>🚑 RapidCare – Select Hospital or Volunteer</h2>
+
+  <label for="locationSelect">Choose a location:</label>
+  <select id="locationSelect">
+    <option disabled selected>Select one...</option>
+    <option value="volunteer">📍 Yatee Soni (Volunteer)</option>
+    <option value="SMS Hospital">🏥 SMS Hospital</option>
+    <option value="Fortis Hospital">🏥 Fortis Hospital</option>
+    <option value="Mahatma Gandhi Hospital">🏥 Mahatma Gandhi Hospital</option>
+    <option value="Rukmani Birla Hospital">🏥 Rukmani Birla Hospital</option>
+    <option value="Santokba Durlabhji Hospital">🏥 Santokba Durlabhji Hospital</option>
+  </select>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([26.9124, 75.7873], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const locations = {
+      "volunteer": { name: "📍 Yatee Soni (Volunteer)", lat: 26.9124, lng: 75.7873 },
+      "SMS Hospital": { name: "🏥 SMS Hospital", lat: 26.9124, lng: 75.7873 },
+      "Fortis Hospital": { name: "🏥 Fortis Hospital", lat: 26.8946, lng: 75.8053 },
+      "Mahatma Gandhi Hospital": { name: "🏥 Mahatma Gandhi Hospital", lat: 26.971, lng: 75.807 },
+      "Rukmani Birla Hospital": { name: "🏥 Rukmani Birla Hospital", lat: 26.8406, lng: 75.8023 },
+      "Santokba Durlabhji Hospital": { name: "🏥 Santokba Durlabhji Hospital", lat: 26.8947, lng: 75.8001 }
+    };
+
+    let activeMarker;
+
+    document.getElementById("locationSelect").addEventListener("change", function () {
+      const selected = this.value;
+      const loc = locations[selected];
+
+      if (activeMarker) {
+        map.removeLayer(activeMarker);
+      }
+
+      activeMarker = L.marker([loc.lat, loc.lng]).addTo(map)
+        .bindPopup(loc.name).openPopup();
+
+      map.setView([loc.lat, loc.lng], 16);
+    });
+  </script>
+</body>
+</html>
